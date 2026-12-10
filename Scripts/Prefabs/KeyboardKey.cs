@@ -1,33 +1,71 @@
 using UnityEngine;
-using TMPro;
 using UnityEngine.UI;
-using System;
+using TMPro;
 
-public class KeyboardKey : MonoBehaviour
+/*
+/ Attached to the Key asset in KioskHelper\Prefabs
+/ 
+*/
+
+namespace KioskHelper
 {
-    [SerializeField] private TextMeshProUGUI keyLabelField;
-    [SerializeField] private Image keyBackgroundImage;
-
-    public event Action<string> OnKeyPressed;
-
-    public string keyValue { get; set; }
-    private Button _button;
-
-
-    private void Awake()
+    public enum KeyboardKeyType
     {
-        keyValue = "a"; //set default
-        _button = GetComponent<Button>();
-        _button.onClick.AddListener(Press);
+        Character,
+        Shift,
+        Backspace,
+        Enter,
+        Space
     }
 
-    public void Press()
+    public class KeyboardKey : MonoBehaviour
     {
-        OnKeyPressed?.Invoke(keyValue);
-    }
+        [Header("Key Configuration")]
+        public KeyboardKeyType keyType = KeyboardKeyType.Character;
 
-    private void OnDestroy()
-    {
-        _button.onClick.RemoveListener(Press);
+        public string normalValue;
+        public string shiftValue;
+        [SerializeField] private bool showShiftText = false;
+
+        [Header("UI References")]
+        [SerializeField] private Button button;
+        [SerializeField] private TMP_Text primaryLabel;
+        [SerializeField] private TMP_Text secondaryLabel;
+        
+
+        private KeyboardController controller;
+
+
+        //This is called by KeyboardController.Awake() which gets all the attached objects with KeyboardKey
+        //components and calls Initialize() on them
+        public void Initialize(KeyboardController keyboard)
+        {
+            controller = keyboard;
+
+            if(keyType == KeyboardKeyType.Character)
+            {
+                primaryLabel.text = normalValue;
+            }
+            
+            if (showShiftText)
+            {
+                secondaryLabel.text = shiftValue;
+            }
+            else
+            {
+                secondaryLabel.text = "";
+            }
+            
+
+            secondaryLabel.gameObject.SetActive(!string.IsNullOrEmpty(shiftValue));
+
+            button.onClick.AddListener(HandleClick);
+        }
+
+        //Sends this KeyboardKey instance to the controller
+        private void HandleClick()
+        {
+            if (controller != null) controller.OnKeyPressed(this);
+        }
     }
 }
