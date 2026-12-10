@@ -15,7 +15,7 @@ namespace KioskHelper
 
             foreach (KeyboardKey key in keys)
             {
-                key.Initialize(this);
+                key.Initialize(this, config);
             }
         }
 

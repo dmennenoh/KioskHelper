@@ -25,7 +25,8 @@ namespace KioskHelper
 
         public string normalValue;
         public string shiftValue;
-        [SerializeField] private bool showShiftText = false;
+        [SerializeField] private bool showShiftValue = false;
+        [SerializeField] private bool showShiftValueAsPrimary = false;
 
         [Header("UI References")]
         [SerializeField] private Button button;
@@ -38,16 +39,24 @@ namespace KioskHelper
 
         //This is called by KeyboardController.Awake() which gets all the attached objects with KeyboardKey
         //components and calls Initialize() on them
-        public void Initialize(KeyboardController keyboard)
+        public void Initialize(KeyboardController keyboard, KeyboardConfig config = null)
         {
             controller = keyboard;
 
             if(keyType == KeyboardKeyType.Character)
             {
-                primaryLabel.text = normalValue;
+                if (showShiftValueAsPrimary)
+                {
+                    primaryLabel.text = shiftValue;
+                }
+                else
+                {
+                    primaryLabel.text = normalValue;
+                }
+                
             }
             
-            if (showShiftText)
+            if (showShiftValue)
             {
                 secondaryLabel.text = shiftValue;
             }
@@ -55,10 +64,14 @@ namespace KioskHelper
             {
                 secondaryLabel.text = "";
             }
+
+            //background graphic
+            if(config != null)
+            {
+                Image im = button.GetComponent<Image>();
+                im.sprite = config.keyBackgroundGraphic;
+            }
             
-
-            secondaryLabel.gameObject.SetActive(!string.IsNullOrEmpty(shiftValue));
-
             button.onClick.AddListener(HandleClick);
         }
 
