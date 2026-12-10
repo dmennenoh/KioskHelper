@@ -27,17 +27,28 @@ namespace KioskHelper
         public string shiftValue;
         [SerializeField] private bool showShiftValue = false;
         [SerializeField] private bool showShiftValueAsPrimary = false;
+       
+        private Button button;
+        private TMP_Text primaryLabel;
+        private TMP_Text secondaryLabel;
 
-        [Header("UI References")]
-        [SerializeField] private Button button;
-        [SerializeField] private TMP_Text primaryLabel;
-        [SerializeField] private TMP_Text secondaryLabel;
-        
+        [Header("Overrides")]
+        [SerializeField] private bool overridePrimaryFontSize;
+        [SerializeField] private float primaryFontSize = 20f;
+        [SerializeField] private Sprite keyIcon = null; 
+        [SerializeField] private Color iconTint = new Color(1,1,1,1);
 
         private KeyboardController controller;
 
+        //Get references in Awake before the controller calls Initialize() in its Start()
+        private void Awake()
+        {
+            button = GetComponent<Button>();
+            secondaryLabel = transform.Find("shiftedText").GetComponent<TMP_Text>();
+            primaryLabel = transform.Find("regularText").GetComponent<TMP_Text>();
+        }
 
-        //This is called by KeyboardController.Awake() which gets all the attached objects with KeyboardKey
+        //This is called by KeyboardController.Start() which gets all the attached objects with KeyboardKey
         //components and calls Initialize() on them
         public void Initialize(KeyboardController keyboard, KeyboardConfig config = null)
         {
@@ -52,8 +63,7 @@ namespace KioskHelper
                 else
                 {
                     primaryLabel.text = normalValue;
-                }
-                
+                }                
             }
             
             if (showShiftValue)
@@ -65,11 +75,32 @@ namespace KioskHelper
                 secondaryLabel.text = "";
             }
 
-            //background graphic
+            if(keyIcon != null)
+            {
+                primaryLabel.text = "";
+                secondaryLabel.text = "";
+
+                Image child = transform.Find("icon").GetComponent<Image>();
+                child.sprite = keyIcon;
+                child.SetNativeSize();
+                child.color = iconTint;
+            }
+
+            //background graphic, etc.
             if(config != null)
             {
                 Image im = button.GetComponent<Image>();
-                im.sprite = config.keyBackgroundGraphic;
+                im.sprite = config.keyGraphic;
+
+                primaryLabel.color = config.primaryFontColor;
+                secondaryLabel.color = config.secondaryFontColor;
+                primaryLabel.rectTransform.anchoredPosition += config.primaryTextNudge;
+                secondaryLabel.rectTransform.anchoredPosition += config.secondaryTextNudge;
+            }
+
+            if (overridePrimaryFontSize)
+            {
+                primaryLabel.fontSize = primaryFontSize;
             }
             
             button.onClick.AddListener(HandleClick);

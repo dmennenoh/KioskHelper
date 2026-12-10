@@ -6,6 +6,10 @@ namespace KioskHelper
 
     public class KeyboardConfig : ScriptableObject
     {
-        public Sprite keyBackgroundGraphic;
+        public Sprite keyGraphic;
+        public Color primaryFontColor;
+        public Color secondaryFontColor;
+        public Vector2 primaryTextNudge;
+        public Vector2 secondaryTextNudge;
     }
 }

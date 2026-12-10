@@ -9,7 +9,7 @@ namespace KioskHelper
         private KeyboardKey[] keys;
         private bool shiftActive;
 
-        private void Awake()
+        private void Start()
         {
             keys = GetComponentsInChildren<KeyboardKey>(true);
 
