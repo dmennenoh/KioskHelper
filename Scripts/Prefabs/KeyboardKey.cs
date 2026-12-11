@@ -36,7 +36,11 @@ namespace KioskHelper
         [SerializeField] private bool overridePrimaryFontSize;
         [SerializeField] private float primaryFontSize = 20f;
         [SerializeField] private Sprite keyIcon = null; 
+        [SerializeField] private bool overrideIconTint = false;
         [SerializeField] private Color iconTint = new Color(1,1,1,1);
+        [SerializeField] private Vector2 primaryTextNudge = Vector2.zero;
+        [SerializeField] private Vector2 secondaryTextNudge = Vector2.zero;
+        [SerializeField] private Vector2 iconNudge = Vector2.zero;
 
         private KeyboardController controller;
 
@@ -53,6 +57,7 @@ namespace KioskHelper
         public void Initialize(KeyboardController keyboard, KeyboardConfig config = null)
         {
             controller = keyboard;
+            Image child = transform.Find("icon").GetComponent<Image>();
 
             if(keyType == KeyboardKeyType.Character)
             {
@@ -79,11 +84,17 @@ namespace KioskHelper
             {
                 primaryLabel.text = "";
                 secondaryLabel.text = "";
-
-                Image child = transform.Find("icon").GetComponent<Image>();
+                
                 child.sprite = keyIcon;
                 child.SetNativeSize();
-                child.color = iconTint;
+                if(config != null)
+                {
+                    child.color = config.primaryFontColor;
+                }
+                if(overrideIconTint)
+                {
+                    child.color = iconTint;
+                }
             }
 
             //background graphic, etc.
@@ -102,6 +113,11 @@ namespace KioskHelper
             {
                 primaryLabel.fontSize = primaryFontSize;
             }
+
+            //nudge overrides
+            primaryLabel.rectTransform.anchoredPosition += primaryTextNudge;
+            secondaryLabel.rectTransform.anchoredPosition += secondaryTextNudge;
+            child.rectTransform.anchoredPosition += iconNudge;
             
             button.onClick.AddListener(HandleClick);
         }

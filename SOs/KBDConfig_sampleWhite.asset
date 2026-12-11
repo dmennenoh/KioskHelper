@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KBDConfig_sampleWhite
   m_EditorClassIdentifier: Kh_asmDef::KioskHelper.KeyboardConfig
   keyGraphic: {fileID: 21300000, guid: 9a4df650d06fb0a4ba2910769e8f1496, type: 3}
-  primaryFontColor: {r: 0.6603774, g: 0.078497656, b: 0.078497656, a: 1}
-  secondaryFontColor: {r: 0.017180424, g: 0.4792453, b: 0.06588221, a: 1}
-  primaryTextNudge: {x: 0, y: 5}
-  secondaryTextNudge: {x: 6, y: -4}
+  primaryFontColor: {r: 0.13962269, g: 0.13962269, b: 0.13962269, a: 1}
+  secondaryFontColor: {r: 0.13962269, g: 0.13962269, b: 0.13962269, a: 1}
+  primaryTextNudge: {x: 0, y: 4}
+  secondaryTextNudge: {x: 6, y: -5}

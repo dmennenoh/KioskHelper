@@ -282,6 +282,8 @@ MonoBehaviour:
   primaryFontSize: 20
   keyIcon: {fileID: 0}
   iconTint: {r: 1, g: 1, b: 1, a: 1}
+  primaryTextNudge: {x: 0, y: 0}
+  secondaryTextNudge: {x: 0, y: 0}
 --- !u!1 &2119817291617908037
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,7 +319,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 40, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8328924300981824559
 CanvasRenderer:
