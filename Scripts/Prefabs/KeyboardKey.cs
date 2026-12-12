@@ -52,15 +52,19 @@ namespace KioskHelper
             controller = kbdController;     
             Image im = button.GetComponent<Image>();
 
-            if (config.keyboardFont != null)
+            if (config && config.keyboardFont != null)
             {
                 primaryLabel.font = config.keyboardFont;
                 secondaryLabel.font = config.keyboardFont;
             }
 
-            //set font size defaults from the config SO
-            primaryLabel.fontSize = config.primaryFontSize;
-            secondaryLabel.fontSize = config.secondaryFontSize;
+            if (config)
+            {
+                //set font size defaults from the config SO
+                primaryLabel.fontSize = config.primaryFontSize;
+                secondaryLabel.fontSize = config.secondaryFontSize;
+            }
+           
 
             if(keyType == KeyboardKeyType.Character)
             {
@@ -83,7 +87,7 @@ namespace KioskHelper
                 secondaryLabel.text = "";
             }
 
-            if(keyStyle.keyIcon != null)
+            if(keyStyle != null && keyStyle.keyIcon != null)
             {
                 Image icon = transform.Find("icon").GetComponent<Image>();
 
@@ -94,7 +98,7 @@ namespace KioskHelper
                 icon.SetNativeSize();
                 
                 //set icon tint to the primary font color
-                if(config != null)
+                if(config)
                 {
                     icon.color = config.primaryFontColor;
                 }
@@ -109,9 +113,9 @@ namespace KioskHelper
             }
 
             //background key graphic, etc.
-            if(config != null)
+            if(config)
             {
-                if(config.keyGraphic != null)
+                if(config.keyGraphic)
                 {
                     im.sprite = config.keyGraphic;
                 }
@@ -124,24 +128,22 @@ namespace KioskHelper
                 secondaryLabel.rectTransform.anchoredPosition += config.secondaryTextNudge;
             }
 
-            //apply individual key graphic tint set in the inspector
-            if(keyStyle.overrideKeyTintColor)
-            {
-                im.color = keyStyle.keyTintColor;
-            }
-            //apply individual font size overrides set in the inspector
-            if (keyStyle.overridePrimaryFontSize)
-            {
-                primaryLabel.fontSize = keyStyle.primaryFontSize;
-            }
-            if(keyStyle.overrideSecondaryFontSize)
-            {
-                secondaryLabel.fontSize = keyStyle.secondaryFontSize;
-            }
-
-            //apply individual key nudge overrides
             if(keyStyle)
             {
+                if(keyStyle.overrideKeyTintColor)
+                {
+                    im.color = keyStyle.keyTintColor;
+                }
+                //apply individual font size overrides set in the inspector
+                if (keyStyle.overridePrimaryFontSize)
+                {
+                    primaryLabel.fontSize = keyStyle.primaryFontSize;
+                }
+                if(keyStyle.overrideSecondaryFontSize)
+                {
+                    secondaryLabel.fontSize = keyStyle.secondaryFontSize;
+                }
+
                 primaryLabel.rectTransform.anchoredPosition += keyStyle.primaryTextNudge;
                 secondaryLabel.rectTransform.anchoredPosition += keyStyle.secondaryTextNudge;     
             }
