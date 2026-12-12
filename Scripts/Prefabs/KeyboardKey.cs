@@ -27,20 +27,13 @@ namespace KioskHelper
         public string shiftValue;
         [SerializeField] private bool showShiftValue = false;
         [SerializeField] private bool showShiftValueAsPrimary = false;
+
+        [Header("Style Overrides")]
+        [SerializeField] private KeyboardKeyStyle keyStyle;
        
         private Button button;
         private TMP_Text primaryLabel;
         private TMP_Text secondaryLabel;
-
-        [Header("Overrides")]
-        [SerializeField] private bool overridePrimaryFontSize;
-        [SerializeField] private float primaryFontSize = 20f;
-        [SerializeField] private Sprite keyIcon = null; 
-        [SerializeField] private bool overrideIconTint = false;
-        [SerializeField] private Color iconTint = new Color(1,1,1,1);
-        [SerializeField] private Vector2 primaryTextNudge = Vector2.zero;
-        [SerializeField] private Vector2 secondaryTextNudge = Vector2.zero;
-        [SerializeField] private Vector2 iconNudge = Vector2.zero;
 
         private KeyboardController controller;
 
@@ -56,7 +49,18 @@ namespace KioskHelper
         //components and calls Initialize() on them
         public void Initialize(KeyboardController kbdController, KeyboardConfig config = null)
         {
-            controller = kbdController;            
+            controller = kbdController;     
+            Image im = button.GetComponent<Image>();
+
+            if (config.keyboardFont != null)
+            {
+                primaryLabel.font = config.keyboardFont;
+                secondaryLabel.font = config.keyboardFont;
+            }
+
+            //set font size defaults from the config SO
+            primaryLabel.fontSize = config.primaryFontSize;
+            secondaryLabel.fontSize = config.secondaryFontSize;
 
             if(keyType == KeyboardKeyType.Character)
             {
@@ -79,14 +83,14 @@ namespace KioskHelper
                 secondaryLabel.text = "";
             }
 
-            if(keyIcon != null)
+            if(keyStyle.keyIcon != null)
             {
                 Image icon = transform.Find("icon").GetComponent<Image>();
 
                 primaryLabel.text = "";
                 secondaryLabel.text = "";
                 
-                icon.sprite = keyIcon;
+                icon.sprite = keyStyle.keyIcon;
                 icon.SetNativeSize();
                 
                 //set icon tint to the primary font color
@@ -96,19 +100,23 @@ namespace KioskHelper
                 }
 
                 //if override enabled set icon tint to the override color
-                if(overrideIconTint)
+                if(keyStyle.overrideIconTint)
                 {
-                    icon.color = iconTint;
+                    icon.color = keyStyle.iconTint;
                 }
                 //defaults to 0,0 unless changed in the overrides section
-                icon.rectTransform.anchoredPosition += iconNudge;
+                icon.rectTransform.anchoredPosition += keyStyle.iconNudge;
             }
 
-            //background graphic, etc.
+            //background key graphic, etc.
             if(config != null)
             {
-                Image im = button.GetComponent<Image>();
-                im.sprite = config.keyGraphic;
+                if(config.keyGraphic != null)
+                {
+                    im.sprite = config.keyGraphic;
+                }
+
+                im.color = config.keyTintColor;
 
                 primaryLabel.color = config.primaryFontColor;
                 secondaryLabel.color = config.secondaryFontColor;
@@ -116,14 +124,28 @@ namespace KioskHelper
                 secondaryLabel.rectTransform.anchoredPosition += config.secondaryTextNudge;
             }
 
-            if (overridePrimaryFontSize)
+            //apply individual key graphic tint set in the inspector
+            if(keyStyle.overrideKeyTintColor)
             {
-                primaryLabel.fontSize = primaryFontSize;
+                im.color = keyStyle.keyTintColor;
+            }
+            //apply individual font size overrides set in the inspector
+            if (keyStyle.overridePrimaryFontSize)
+            {
+                primaryLabel.fontSize = keyStyle.primaryFontSize;
+            }
+            if(keyStyle.overrideSecondaryFontSize)
+            {
+                secondaryLabel.fontSize = keyStyle.secondaryFontSize;
             }
 
-            //individual key nudge overrides set in the inspector - these default to 0,0
-            primaryLabel.rectTransform.anchoredPosition += primaryTextNudge;
-            secondaryLabel.rectTransform.anchoredPosition += secondaryTextNudge;            
+            //apply individual key nudge overrides
+            if(keyStyle)
+            {
+                primaryLabel.rectTransform.anchoredPosition += keyStyle.primaryTextNudge;
+                secondaryLabel.rectTransform.anchoredPosition += keyStyle.secondaryTextNudge;     
+            }
+                   
             
             button.onClick.AddListener(HandleClick);
         }
