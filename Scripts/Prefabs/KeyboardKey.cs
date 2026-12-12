@@ -54,10 +54,9 @@ namespace KioskHelper
 
         //This is called by KeyboardController.Start() which gets all the attached objects with KeyboardKey
         //components and calls Initialize() on them
-        public void Initialize(KeyboardController keyboard, KeyboardConfig config = null)
+        public void Initialize(KeyboardController kbdController, KeyboardConfig config = null)
         {
-            controller = keyboard;
-            Image child = transform.Find("icon").GetComponent<Image>();
+            controller = kbdController;            
 
             if(keyType == KeyboardKeyType.Character)
             {
@@ -82,19 +81,27 @@ namespace KioskHelper
 
             if(keyIcon != null)
             {
+                Image icon = transform.Find("icon").GetComponent<Image>();
+
                 primaryLabel.text = "";
                 secondaryLabel.text = "";
                 
-                child.sprite = keyIcon;
-                child.SetNativeSize();
+                icon.sprite = keyIcon;
+                icon.SetNativeSize();
+                
+                //set icon tint to the primary font color
                 if(config != null)
                 {
-                    child.color = config.primaryFontColor;
+                    icon.color = config.primaryFontColor;
                 }
+
+                //if override enabled set icon tint to the override color
                 if(overrideIconTint)
                 {
-                    child.color = iconTint;
+                    icon.color = iconTint;
                 }
+                //defaults to 0,0 unless changed in the overrides section
+                icon.rectTransform.anchoredPosition += iconNudge;
             }
 
             //background graphic, etc.
@@ -114,10 +121,9 @@ namespace KioskHelper
                 primaryLabel.fontSize = primaryFontSize;
             }
 
-            //nudge overrides
+            //individual key nudge overrides set in the inspector - these default to 0,0
             primaryLabel.rectTransform.anchoredPosition += primaryTextNudge;
-            secondaryLabel.rectTransform.anchoredPosition += secondaryTextNudge;
-            child.rectTransform.anchoredPosition += iconNudge;
+            secondaryLabel.rectTransform.anchoredPosition += secondaryTextNudge;            
             
             button.onClick.AddListener(HandleClick);
         }
