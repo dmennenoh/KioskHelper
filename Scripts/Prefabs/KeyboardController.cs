@@ -6,6 +6,7 @@ namespace KioskHelper
     public class KeyboardController : MonoBehaviour
     {
         [SerializeField] private KeyboardConfig config;
+        [SerializeField] private KeyboardInputController inputController;
         private KeyboardKey[] keys;
         private bool shiftActive;
 
@@ -28,9 +29,8 @@ namespace KioskHelper
             {
                 case KeyboardKeyType.Character:
                     string value = shiftActive ? key.shiftValue : key.normalValue;
+                    inputController.AddCharacter(value);
                     shiftActive = false;
-                    //Send character to input handler
-                    Debug.Log(value);
                     break;
 
                 case KeyboardKeyType.Shift:
@@ -38,17 +38,17 @@ namespace KioskHelper
                     break;
 
                 case KeyboardKeyType.Backspace:
-                    Debug.Log("Backspace");
+                    inputController.Backspace();
                     shiftActive = false;
                     break;
 
                 case KeyboardKeyType.Enter:
-                    Debug.Log("Enter");
+                    inputController.Enter();
                     shiftActive = false;
                     break;
 
                 case KeyboardKeyType.Space:
-                    Debug.Log("Space");
+                    inputController.Space();
                     shiftActive = false;
                     break;
             }

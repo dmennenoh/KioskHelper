@@ -230,7 +230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -278,12 +278,7 @@ MonoBehaviour:
   shiftValue: 
   showShiftValue: 0
   showShiftValueAsPrimary: 0
-  overridePrimaryFontSize: 0
-  primaryFontSize: 20
-  keyIcon: {fileID: 0}
-  iconTint: {r: 1, g: 1, b: 1, a: 1}
-  primaryTextNudge: {x: 0, y: 0}
-  secondaryTextNudge: {x: 0, y: 0}
+  keyStyle: {fileID: 0}
 --- !u!1 &2119817291617908037
 GameObject:
   m_ObjectHideFlags: 0
