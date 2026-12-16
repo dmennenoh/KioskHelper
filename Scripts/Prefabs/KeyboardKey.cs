@@ -63,6 +63,11 @@ namespace KioskHelper
                 //set font size defaults from the config SO
                 primaryLabel.fontSize = config.primaryFontSize;
                 secondaryLabel.fontSize = config.secondaryFontSize;
+                
+                //set the button pressed color from the config
+                ColorBlock cb = button.colors;
+                cb.pressedColor = config.keyPressedColor;
+                button.colors = cb;
             }
            
 

@@ -7,6 +7,9 @@ namespace KioskHelper
     {
         [SerializeField] private KeyboardConfig config;
         [SerializeField] private KeyboardInputController inputController;
+        //Need the Shift key references to be able to set pressed color
+        [SerializeField] private KeyboardKey LeftShiftKey;        
+        [SerializeField] private KeyboardKey RightShiftKey;
         private KeyboardKey[] keys;
         private bool shiftActive;
 
