@@ -26,6 +26,7 @@ namespace KioskHelper
         }
 
 
+        //Called by each key on press
         public void OnKeyPressed(KeyboardKey key)
         {
             switch (key.keyType)
@@ -34,27 +35,40 @@ namespace KioskHelper
                     string value = shiftActive ? key.shiftValue : key.normalValue;
                     inputController.AddCharacter(value);
                     shiftActive = false;
+                    SetShift();
                     break;
 
                 case KeyboardKeyType.Shift:
                     shiftActive = !shiftActive;
+                    SetShift();
                     break;
 
                 case KeyboardKeyType.Backspace:
                     inputController.Backspace();
                     shiftActive = false;
+                    SetShift();
                     break;
 
                 case KeyboardKeyType.Enter:
                     inputController.Enter();
                     shiftActive = false;
+                    SetShift();
                     break;
 
                 case KeyboardKeyType.Space:
                     inputController.Space();
                     shiftActive = false;
+                    SetShift();
                     break;
             }
         }
-    }
-}
+
+        //Set the key highlight tint to the pressed color
+        private void SetShift()
+        {
+            LeftShiftKey.SetShiftActive(shiftActive);
+            RightShiftKey.SetShiftActive(shiftActive);
+        }        
+
+    }//class
+}//namespace

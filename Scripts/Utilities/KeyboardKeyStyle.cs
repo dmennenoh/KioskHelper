@@ -8,6 +8,8 @@ namespace KioskHelper
         [Header("Overrides")]
             public bool overrideKeyTintColor = false;
             public Color keyTintColor = new Color(1,1,1,1);
+             public bool overrideKeyPressedColor = false;
+            public Color keyPressedColor = new Color(1,1,1,1);           
             public bool overridePrimaryFontSize = false;
             public float primaryFontSize = 30f;
             public bool overrideSecondaryFontSize = false;

@@ -34,8 +34,10 @@ namespace KioskHelper
         private Button button;
         private TMP_Text primaryLabel;
         private TMP_Text secondaryLabel;
-
+        private ColorBlock originalColors;
         private KeyboardController controller;
+
+        private KeyboardConfig config;
 
         //Get references in Awake before the controller calls Initialize() in its Start()
         private void Awake()
@@ -47,9 +49,11 @@ namespace KioskHelper
 
         //This is called by KeyboardController.Start() which gets all the attached objects with KeyboardKey
         //components and calls Initialize() on them
-        public void Initialize(KeyboardController kbdController, KeyboardConfig config = null)
+        public void Initialize(KeyboardController kbdController, KeyboardConfig _config = null)
         {
             controller = kbdController;     
+            config = _config;
+
             Image im = button.GetComponent<Image>();
 
             if (config && config.keyboardFont != null)
@@ -57,6 +61,9 @@ namespace KioskHelper
                 primaryLabel.font = config.keyboardFont;
                 secondaryLabel.font = config.keyboardFont;
             }
+
+            //store original color block so it can be reset - used for shift keys
+            originalColors = button.colors;
 
             if (config)
             {
@@ -92,6 +99,7 @@ namespace KioskHelper
                 secondaryLabel.text = "";
             }
 
+            //Check for Icon override
             if(keyStyle != null && keyStyle.keyIcon != null)
             {
                 Image icon = transform.Find("icon").GetComponent<Image>();
@@ -133,6 +141,7 @@ namespace KioskHelper
                 secondaryLabel.rectTransform.anchoredPosition += config.secondaryTextNudge;
             }
 
+            //apply any individual key overrides
             if(keyStyle)
             {
                 if(keyStyle.overrideKeyTintColor)
@@ -161,6 +170,34 @@ namespace KioskHelper
         private void HandleClick()
         {
             if (controller != null) controller.OnKeyPressed(this);
+        }
+
+        public void SetShiftActive(bool active)
+        {
+            ColorBlock cb = button.colors;
+
+            if (active)
+            {
+                if (config)
+                {
+                    //get the highlight color from the config SO
+                    cb.highlightedColor = config.keyPressedColor;
+                    cb.normalColor = config.keyPressedColor;
+                }
+                else
+                {
+                    //get the highlight color from the button color block
+                    cb.highlightedColor = originalColors.pressedColor;
+                    cb.normalColor = originalColors.pressedColor;
+                }                
+            }
+            else
+            {
+                cb.highlightedColor = originalColors.highlightedColor;
+                cb.normalColor = originalColors.normalColor;
+            }            
+           
+            button.colors = cb;
         }
     }
 }
