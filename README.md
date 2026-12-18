@@ -1,6 +1,9 @@
+
 # KioskHelper
 
-A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. Latest added was the Web Cam Photo prefab. Next in will be a custom on-screen keyboard with editor.
+A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. Latest addition is a customizable virtual keyboard. 
+
+**Note:** 12/18 - I just added the virtual keyboard and now have to work on some documentation for it as well as get a few example keyboards together. These will be different scenes found in the KioskHelper \ Examples folder.
 
 **Note:** If you happen to make updates, fixes, etc. Please open a PR so I can have a look and probably incorporate what you've done.
 
@@ -11,6 +14,8 @@ KioskHelper currently includes the following prefabs, scripts, and utilities:
 ### Prefabs
 - **Corner Clicker** - Configurable multi-corner click detection for hidden settings menus, app shutdown, and other kiosk controls.
 - **Dialog Box** - Customizable modal dialog box.
+- **Key** - A single key used by the Keyboard prefab.
+- **Keyboard** - The default, base configuration, virtual keyboard.
 - **Scene Transitioner** - Reusable horizontal and vertical wipe transitions between scenes.
 - **Timer** - Configurable count-up and countdown timer with completion events.
 - **Web Cam Photo** - Displays a live webcam feed and captures photos with optional flash and counter. Supports PNG, Base64 encoding, and saving captured images to disk.
