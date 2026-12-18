@@ -2,13 +2,21 @@
 using TMPro;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.Events;
+
+/*
+    Keyboard Input Controller
+    Controls text entry by managing character insertion, backspace, space, and enter operations. 
+    Supports replacing selected text and inserting characters at the current caret position.
+*/
 
 namespace KioskHelper
 {
     public class KeyboardInputController : MonoBehaviour
     {
+        //The TMP input field the keyboard will 'type' into
         [SerializeField] private TMP_InputField inputField;
-
+        [SerializeField] private UnityEvent<string> onSubmit;
 
         //Select and activate the field so the caret is blinking
         private void Start()
@@ -16,6 +24,8 @@ namespace KioskHelper
             StartCoroutine(ActivateInput());
         }
 
+        //Use the coroutine - to wait until the next frame after Start runs
+        //ensures the select and activate of the UI work and the caret appears
         private IEnumerator ActivateInput()
         {
             yield return null;
@@ -89,8 +99,8 @@ namespace KioskHelper
         {
             if (inputField == null) return;
 
-            // Handle enter/submit
-            //inputField.onSubmit.Invoke(inputField.text);
+            //handle enter/submit
+            onSubmit?.Invoke(inputField.text);
         }
 
         public void Space()

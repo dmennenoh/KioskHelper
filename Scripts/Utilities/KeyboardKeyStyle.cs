@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /*
-    This applies overrides to individual keys
-    after the keyboardConfig is applied
+    Keyboard Key Style Scriptable Object
+    Applies overrides to individual keys after the KeyboardConfig is applied
 */
 
 namespace KioskHelper

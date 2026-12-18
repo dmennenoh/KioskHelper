@@ -38,6 +38,7 @@ namespace KioskHelper
         //Original button colors from the button component, or config, or overrides if present
         private ColorBlock buttonColors;        
         //color block containing the colors for the shift key - when it's 'shifted'
+        //assigns the pressed color to normal and highlighted so that the key stays 'pressed'
         private ColorBlock shiftedButtonColors;
         private KeyboardController controller;
 
@@ -55,6 +56,7 @@ namespace KioskHelper
             buttonColors = button.colors;
             shiftedButtonColors = button.colors;
             shiftedButtonColors.normalColor = buttonColors.pressedColor;
+            shiftedButtonColors.highlightedColor = buttonColors.pressedColor;
 
             secondaryLabel = transform.Find("shiftedText").GetComponent<TMP_Text>();
             primaryLabel = transform.Find("regularText").GetComponent<TMP_Text>();
@@ -206,5 +208,5 @@ namespace KioskHelper
             button.colors = active ? shiftedButtonColors : buttonColors;
         }
 
-    }
-}
+    }//class
+}//namespace

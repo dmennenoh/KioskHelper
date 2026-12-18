@@ -11,7 +11,7 @@ namespace KioskHelper
         [SerializeField] private KeyboardKey LeftShiftKey;        
         [SerializeField] private KeyboardKey RightShiftKey;
         private KeyboardKey[] keys;
-        private bool shiftActive;
+        private bool shiftPressed;
 
 
         //Sends controller instance and keyboard config SO to each key in the keyboard
@@ -27,47 +27,48 @@ namespace KioskHelper
 
 
         //Called by each key on press
+        //Calls the appropriate function in the Input Controller
         public void OnKeyPressed(KeyboardKey key)
         {
             switch (key.keyType)
             {
                 case KeyboardKeyType.Character:
-                    string value = shiftActive ? key.shiftValue : key.normalValue;
+                    string value = shiftPressed ? key.shiftValue : key.normalValue;
                     inputController.AddCharacter(value);
-                    shiftActive = false;
+                    shiftPressed = false;
                     SetShift();
                     break;
 
                 case KeyboardKeyType.Shift:
-                    shiftActive = !shiftActive;
+                    shiftPressed = !shiftPressed;
                     SetShift();
                     break;
 
                 case KeyboardKeyType.Backspace:
                     inputController.Backspace();
-                    shiftActive = false;
+                    shiftPressed = false;
                     SetShift();
                     break;
 
                 case KeyboardKeyType.Enter:
                     inputController.Enter();
-                    shiftActive = false;
+                    shiftPressed = false;
                     SetShift();
                     break;
 
                 case KeyboardKeyType.Space:
                     inputController.Space();
-                    shiftActive = false;
+                    shiftPressed = false;
                     SetShift();
                     break;
             }
         }
 
-        //Set the key highlight tint to the pressed color
+        //Set the shift keys color to highlighted or not depending if shift is 'pressed'
         private void SetShift()
         {
-            LeftShiftKey.SetShiftActive(shiftActive);
-            RightShiftKey.SetShiftActive(shiftActive);
+            LeftShiftKey.SetShiftActive(shiftPressed);
+            RightShiftKey.SetShiftActive(shiftPressed);
         }        
 
     }//class
