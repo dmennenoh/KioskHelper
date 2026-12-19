@@ -128,7 +128,9 @@ private void SaveDialogResult(DialogResult result)
 
 **Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. It consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these groups to change the base layout. For instance, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. The default keys use a standard Unity UI Image which defaults to white. This can be tinted but can also be overriden with an image by using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Here's the default keyboard if you simply drag in the prefab and press Play:
 
-![Default Virtual Keyboard](https://imgur.com/a/qMTY5vZ)
+<p align="center">
+  <img src="https://i.imgur.com/XcCIBcN.png" width="800">
+</p>
 
 **Setup:**
 1. Drag the Keybord prefab into a Canvas and position it accordingly.
