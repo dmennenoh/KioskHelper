@@ -17,7 +17,7 @@ namespace KioskHelper
         //Sends controller instance and keyboard config SO to each key in the keyboard
         private void Start()
         {
-            keys = GetComponentsInChildren<KeyboardKey>(true);
+            keys = GetComponentsInChildren<KeyboardKey>();
 
             foreach (KeyboardKey key in keys)
             {

@@ -126,15 +126,23 @@ private void SaveDialogResult(DialogResult result)
 
 ### Keyboard
 
-**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. It consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these groups to change the base layout. For instance, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. The default keys use a standard Unity UI Image which defaults to white. This can be tinted but can also be overriden with an image by using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Here's the default keyboard if you simply drag in the prefab and press Play:
+**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. It consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these groups to change the base layout. For instance, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. The default keys use a standard Unity UI Image which defaults to white. This can be tinted, or overriden with an image by, using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Also see the KioskHelper \ Examples folder for several different Keyboard examples. Here's the default keyboard if you simply drag in the prefab and press Play:
 
 <p align="center">
   <img src="https://i.imgur.com/XcCIBcN.png" width="800">
 </p>
+And here it is after you drag the KBDConfig_black_shallow asset into the Config slot within the Keyboard Controller.
+<p align="center">
+  <img src="https://i.imgur.com/BDcAifS.png" width="800">
+</p>
+
 
 **Setup:**
 1. Drag the Keybord prefab into a Canvas and position it accordingly.
-2. 
+2. Create a new Keyboard Config asset and drag it into the Config slot of the Keyboard Controller attached to the Keyboard.
+3. If you need to individually style any keys, create new Keyboard Key Style assets and drop into the Key Style overrides section of each individual key.
+4. Create a TMP Input field for the Keyboard to 'type' into, and assign its reference in the Keyboard Input Controller attached to the Keyboard.
+5. Also within the Keyboard Input Controller configure a function to call when the OnSubmit event is raised - ie Enter is pressed. The controller will call this function and pass it the current contents of the input field.
 
 ### Scene Transitioner
 
