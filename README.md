@@ -9,9 +9,9 @@ A WIP collection of utility scripts for building Unity kiosk applications. A kin
 
 ## What's Included
 
-KioskHelper currently includes the following prefabs, scripts, and utilities:
+KioskHelper currently includes the following prefabs, scripts, and utilities. Note that there are a few more scripts within the KioskHelper \ Scripts \ Prefabs folder, but since those are intended for use by their associated prefabs, and not general use, they aren't listed here.
 
-### Prefabs
+### KioskHelper \ Prefabs
 - **Corner Clicker** - Configurable multi-corner click detection for hidden settings menus, app shutdown, and other kiosk controls.
 - **Dialog Box** - Customizable modal dialog box.
 - **Key** - A single key used by the Keyboard prefab.
@@ -20,14 +20,16 @@ KioskHelper currently includes the following prefabs, scripts, and utilities:
 - **Timer** - Configurable count-up and countdown timer with completion events.
 - **Web Cam Photo** - Displays a live webcam feed and captures photos with optional flash and counter. Supports PNG, Base64 encoding, and saving captured images to disk.
 
-### Scripts
+### KioskHelper \ Scripts
 - **Idle Detector** - Monitors user activity and triggers warning, idle, and activity events.
 - **Persist Object** - Keeps GameObjects alive between scene changes while preventing duplicates.
 - **Scene Loader** - Asynchronously loads scenes with optional manual activation.
 - **Standard Controls** - Basic keyboard controls for toggling the mouse cursor and exiting the application.
 
-### Utilities
+### KioskHelper \ Scripts \ Utilities
 - **Dialog Style** - Scriptable object that allows creating different dialog box styles.
+- **Keyboard Config** - Scriptable object that allows creating an overall style for the virtual keyboard.
+- **Keyboard Key Style** - Scriptable object that allows styling individual keys of the virtual keyboard.
 - **Layout Group Visualizer** - Editor gizmo utility for visualizing Unity layout groups.
 - **Profanity Filter** - Multi-stage input filtering with character substitution and obfuscation detection.
 - **Profanity Dictionary** - HashSet-based collection of nearly 300 words used by the profanity filter.
@@ -117,6 +119,14 @@ private void SaveDialogResult(DialogResult result)
     }
 }
 ```
+
+### Key
+
+**Description:** The base key for all the keys on the virtual keyboard. The key itself is a Unity Button with the Target Graphic set to the keys 'highlighter' object. The highlighter is a UI Image placed over the background button graphic. In this manner you can use dark button graphics, such as the included black shallow key, while still being able to see tinting and highlighting effects. The base Key object also contains the Keyboard Key script that sets the character text for each key and allows for individual key styling by dropping in a Keyboard Key Style asset. See the Scripts / Utilities section below for info on the Keyboard Key Style scriptable object.
+
+### Keyboard
+
+**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. It consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these in order to change the base layout. For instance, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. 
 
 ### Scene Transitioner
 
@@ -228,6 +238,17 @@ If you press play right now, you should see your web cam image appear, and also 
 **Description:** This is a scriptable object used for styling the dialog box prefab. Create an instance with Create New Asset > Kiosk Helper > Dialog Style 
 Give it an appropriate name and change the configuration values as needed. Pass these to the dialog box's Show() method to have different dialog styles. Within the KioskHelper \ Textures folder are various 50x50 dialog icons you can  use to get started.
 
+### Keyboard Config
+
+**Description:** A scriptable object used for configuring the overall virtual keyboard style. There are three example configs included in the KioskHelper \ SOs folder: KBDConfig_blackShallow, KBDConfig_whiteShallow and KBDConfig_whiteTall. You can drop these in the Keyboards Keyboard Controller script to quickly swap the base style. Create an instance with Create New Asset > Kiosk Helper > Keyboard Config. Give it an appropriate name and set the config values as you like. Here is where you can set the key background image, tint colors, font, font sizes and any overall text nudges. There are three example key textures in the KioskHelper \ Textures folder: keyboardKey_black_shallow, keyboardkey_white_shallow and keyboardKey_white_tall. They are all 80x80 pngs. 
+
+### Keyboard Key Style
+
+**Description:** This scriptable object allows you to override the base config and set styling for individual keys. There are three of these assets in the KioskHelper \ SOs folder - and these are applied to the default Keyboard prefab.
+key_mainEnterShiftBS: applied to the Enter, Shift and Backspace keys on the main keyboard. This bumps the primary font size down a bit and nudges the text up a bit so that it's centered on these keys.
+key_numpadBackspace: this one applies an icon override. It replaces the text with a small backspace icon because the key size was too small for text on the numpad.
+key_numpadEnter: this one just nudges the primay text up an additional 60 pixels in order to center it within the long vertical Enter key.
+
 ### Layout Group Visualizer
 
 **Description:** A gizmos utility script that allows you to visualize padding, spacing, and child boundaries of whatever layout group (horizontal, vertical, grid) that you attach it to. Executes in the Editor only.
@@ -259,6 +280,9 @@ Give it an appropriate name and change the configuration values as needed. Pass 
 
 1. `Corner Clicker` - This is the script attached to the Corner Clicker prefab.
 2. `Dialog Controller` - This is the script attached to the DialogBox prefab - contains the DialogResult enum.
-3. `Scene Transition Controller` - This is the controller script for the SceneTransitioner prefab.
-4. `Timer` - This is the timer script attached to the Timer prefab.
-5. `WebCamPhoto` - This is the script attached to the WebCamPhoto prefab.
+3. `Keyboard Controller` - This is attached the to the Keyboard prefab along with KeyboardInputController.
+4. `Keyboard Input Controller` - Attached to the Keyboard prefab along with KeyboardController.
+5. `Keyboard Key`  - This script is attached to the Key prefab.
+6. `Scene Transition Controller` - This is the controller script for the SceneTransitioner prefab.
+7. `Timer` - This is the timer script attached to the Timer prefab.
+8. `WebCamPhoto` - This is the script attached to the WebCamPhoto prefab.
