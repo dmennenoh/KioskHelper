@@ -122,11 +122,17 @@ private void SaveDialogResult(DialogResult result)
 
 ### Key
 
-**Description:** The base key for all the keys on the virtual keyboard. The key itself is a Unity Button with the Target Graphic set to the keys 'highlighter' object. The highlighter is a UI Image placed over the background button graphic. In this manner you can use dark button graphics, such as the included black shallow key, while still being able to see tinting and highlighting effects. The base Key object also contains the Keyboard Key script that sets the character text for each key and allows for individual key styling by dropping in a Keyboard Key Style asset. See the Scripts / Utilities section below for info on the Keyboard Key Style scriptable object.
+**Description:** The base key for all the keys on the virtual keyboard. The key itself is a Unity Button with the Target Graphic set to the keys 'highlighter' object. The highlighter is a UI Image placed over the background button graphic. In this manner you can use dark button graphics, such as the included black shallow key, while still being able to see tinting and highlighting effects. The base Key object also contains the Keyboard Key script that sets the character text for each key and allows for individual key styling by dropping in a Keyboard Key Style asset. See the Scripts \ Utilities section below for info on the Keyboard Key Style scriptable object.
 
 ### Keyboard
 
-**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. It consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these in order to change the base layout. For instance, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. 
+**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. It consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these groups to change the base layout. For instance, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. The default keys use a standard Unity UI Image which defaults to white. This can be tinted but can also be overriden with an image by using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Here's the default keyboard if you simply drag in the prefab and press Play:
+
+![Default Virtual Keyboard](https://drive.google.com/file/d/1AeL-u3QE9PioH_f2gnAzhUurSAAKYNMl/view)
+
+**Setup:**
+1. Drag the Keybord prefab into a Canvas and position it accordingly.
+2. 
 
 ### Scene Transitioner
 
@@ -231,7 +237,7 @@ If you press play right now, you should see your web cam image appear, and also 
 2. Set hide cursor initially to false if you want to initially see the cursor. Hidden by default.
 
 
-## Components - Scripts / Utilities
+## Components - Scripts \ Utilities
 
 ### Dialog Style
 
@@ -246,7 +252,7 @@ Give it an appropriate name and change the configuration values as needed. Pass 
 
 **Description:** This scriptable object allows you to override the base config and set styling for individual keys. There are three of these assets in the KioskHelper \ SOs folder - and these are applied to the default Keyboard prefab.
 key_mainEnterShiftBS: applied to the Enter, Shift and Backspace keys on the main keyboard. This bumps the primary font size down a bit and nudges the text up a bit so that it's centered on these keys.
-key_numpadBackspace: this one applies an icon override. It replaces the text with a small backspace icon because the key size was too small for text on the numpad.
+key_numpadBackspace: this one applies an icon override. It replaces the text with a small backspace icon because the key size was too small for text on the numpad. It also overrides the icon tint, and applies black, since the default keyboard is white.
 key_numpadEnter: this one just nudges the primay text up an additional 60 pixels in order to center it within the long vertical Enter key.
 
 ### Layout Group Visualizer
@@ -276,7 +282,7 @@ key_numpadEnter: this one just nudges the primay text up an additional 60 pixels
 1. Just drag onto a gameObject and press play. Check Console window for the output.
 
 
-## Components - Scripts / Prefabs
+## Components - Scripts \ Prefabs
 
 1. `Corner Clicker` - This is the script attached to the Corner Clicker prefab.
 2. `Dialog Controller` - This is the script attached to the DialogBox prefab - contains the DialogResult enum.

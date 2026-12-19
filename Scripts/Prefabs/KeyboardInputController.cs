@@ -30,6 +30,8 @@ namespace KioskHelper
         {
             yield return null;
 
+            if(!inputField) yield break;
+
             inputField.Select();
             inputField.ActivateInputField();
         }
