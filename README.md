@@ -140,7 +140,7 @@ This one uses the white shallow config along with a handful of individual Key St
   <img src="https://i.imgur.com/Ic8tmPL.png" width="800">
 </p>
 
-There are four example keyboard scenes, along with the Key Style assets within the KisokHelper \ Examples folder.
+There are four example keyboard scenes, along with the Key Style assets within the KioskHelper \ Examples folder.
 
 **Setup:**
 1. Drag the Keybord prefab into a Canvas and position it accordingly.
