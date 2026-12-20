@@ -135,14 +135,20 @@ And here it is after you drag the KBDConfig_black_shallow asset into the Config 
 <p align="center">
   <img src="https://i.imgur.com/BDcAifS.png" width="800">
 </p>
+This one uses the white shallow config along with a handful of individual Key Style assets.
+<p align="center">
+  <img src="https://i.imgur.com/Ic8tmPL.png" width="800">
+</p>
 
+There are four example keyboard scenes, along with the Key Style assets within the KisokHelper \ Examples folder.
 
 **Setup:**
 1. Drag the Keybord prefab into a Canvas and position it accordingly.
 2. Create a new Keyboard Config asset and drag it into the Config slot of the Keyboard Controller attached to the Keyboard.
 3. If you need to individually style any keys, create new Keyboard Key Style assets and drop into the Key Style overrides section of each individual key.
 4. Create a TMP Input field for the Keyboard to 'type' into, and assign its reference in the Keyboard Input Controller attached to the Keyboard.
-5. Also within the Keyboard Input Controller configure a function to call when the OnSubmit event is raised - ie Enter is pressed. The controller will call this function and pass it the current contents of the input field.
+5. Within the Input Field > Control Settings section in the Inspector be sure and uncheck 'OnFocus - Select All'. If this is left selected you'll only be able to enter one character in the field - new characters will overwrite the selected character. This is because the controller sets focus on the field, and with this checked on, any text currently in the field is selected.
+6. Also within the Keyboard Input Controller configure a function to call when the OnSubmit event is raised - ie Enter is pressed. The controller will call this function and pass it the current contents of the input field.
 
 ### Scene Transitioner
 

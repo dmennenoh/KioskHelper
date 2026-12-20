@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bca3e3f05d954d74cb85dc4ec6fe8f74, type: 3}
   m_Name: key_numpadBackspace
   m_EditorClassIdentifier: Kh_asmDef::KioskHelper.KeyboardKeyStyle
-  overrideKeyTintColor: 0
-  keyTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideNormalColor: 0
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideHighlightedColor: 0
+  highlightedColor: {r: 1, g: 1, b: 1, a: 1}
+  overridePressedColor: 0
+  pressedColor: {r: 1, g: 1, b: 1, a: 1}
   overridePrimaryFontSize: 0
   primaryFontSize: 30
   overrideSecondaryFontSize: 0

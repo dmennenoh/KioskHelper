@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bca3e3f05d954d74cb85dc4ec6fe8f74, type: 3}
+  m_Name: g17_bs
+  m_EditorClassIdentifier: Kh_asmDef::KioskHelper.KeyboardKeyStyle
+  overrideNormalColor: 1
+  normalColor: {r: 0.6431373, g: 0.16470589, b: 0.8156863, a: 0.58431375}
+  overrideHighlightedColor: 0
+  highlightedColor: {r: 1, g: 1, b: 1, a: 1}
+  overridePressedColor: 0
+  pressedColor: {r: 1, g: 1, b: 1, a: 1}
+  overridePrimaryFontSize: 0
+  primaryFontSize: 22
+  overrideSecondaryFontSize: 0
+  secondaryFontSize: 22
+  keyIcon: {fileID: 21300000, guid: e3b18d91d50a92847ab8cca94d62e72d, type: 3}
+  overrideIconTint: 1
+  iconTint: {r: 0.04905659, g: 0.04905659, b: 0.04905659, a: 1}
+  primaryTextNudge: {x: 0, y: 0}
+  secondaryTextNudge: {x: 0, y: 0}
+  iconNudge: {x: 0, y: 0}
