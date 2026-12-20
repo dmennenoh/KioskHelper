@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 /*
 / Attached to the Key asset in KioskHelper\Prefabs
@@ -42,9 +43,8 @@ namespace KioskHelper
         private ColorBlock shiftedButtonColors;
         private KeyboardController controller;
 
-        private KeyboardConfig config;
-
-
+        private KeyboardConfig config; 
+        
 
         //Get references in Awake before the controller calls Initialize() in its Start()
         private void Awake()
@@ -55,6 +55,7 @@ namespace KioskHelper
             //can be overridden by KBDConfig, or individual key styles
             buttonColors = button.colors;
             shiftedButtonColors = button.colors;
+
             shiftedButtonColors.normalColor = buttonColors.pressedColor;
             shiftedButtonColors.highlightedColor = buttonColors.pressedColor;
 
@@ -204,7 +205,7 @@ namespace KioskHelper
 
 
         public void SetShiftActive(bool active)
-        {
+        {            
             button.colors = active ? shiftedButtonColors : buttonColors;
         }
 

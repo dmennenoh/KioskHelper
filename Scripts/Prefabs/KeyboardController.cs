@@ -67,8 +67,15 @@ namespace KioskHelper
         //Set the shift keys color to highlighted or not depending if shift is 'pressed'
         private void SetShift()
         {
-            LeftShiftKey.SetShiftActive(shiftPressed);
-            RightShiftKey.SetShiftActive(shiftPressed);
+            if (LeftShiftKey.gameObject.activeInHierarchy)
+            {
+                LeftShiftKey.SetShiftActive(shiftPressed);
+            }
+            if (RightShiftKey.gameObject.activeInHierarchy)
+            {
+                RightShiftKey.SetShiftActive(shiftPressed);
+            }
+            
         }        
 
     }//class
