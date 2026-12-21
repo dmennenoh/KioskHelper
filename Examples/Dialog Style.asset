@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 719fe079dc9edd34687446ba31c17a9d, type: 3}
-  m_Name: Dialog_Warning
-  m_EditorClassIdentifier: Kh_asmDef::KioskHelper.DialogData
-  icon: {fileID: 21300000, guid: 0ed460e0157bdce49b8d2f1618177676, type: 3}
-  iconColor: {r: 0.98490566, g: 0.52408403, b: 0.10220708, a: 1}
-  backgroundImage: {fileID: 21300000, guid: fe28b1322da1bf04aa0377f2d102bb5c, type: 3}
-  backgroundColor: {r: 1, g: 1, b: 1, a: 1}
+  m_Name: Dialog Style
+  m_EditorClassIdentifier: Kh_asmDef::KioskHelper.DialogStyle
+  icon: {fileID: 21300000, guid: cbe5823f0be20ab40823e3ef5d821c5c, type: 3}
+  iconColor: {r: 0.96981126, g: 0.6117278, b: 0.027447322, a: 1}
+  backgroundImage: {fileID: 0}
+  backgroundColor: {r: 0.168, g: 0.168, b: 0.168, a: 1}
   primaryButtonColor: {r: 0.423, g: 0.423, b: 0.423, a: 1}
   secondaryButtonColor: {r: 0.423, g: 0.423, b: 0.423, a: 1}
   showCloseButton: 1
   closeButtonIcon: {fileID: 0}
-  closeButtonColor: {r: 0.36078432, g: 0.36078432, b: 0.36078432, a: 1}
-  closeOnBackgroundClick: 1
-  backgroundOverlayAlpha: 0.506
+  closeButtonColor: {r: 0.38, g: 0.38, b: 0.38, a: 1}
+  closeOnBackgroundClick: 0
+  backgroundOverlayAlpha: 0.5

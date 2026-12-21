@@ -262,11 +262,11 @@ Give it an appropriate name and change the configuration values as needed. Pass 
 
 ### Keyboard Config
 
-**Description:** A scriptable object used for configuring the overall virtual keyboard style. There are three example configs included in the KioskHelper \ SOs folder: KBDConfig_blackShallow, KBDConfig_whiteShallow and KBDConfig_whiteTall. You can drop these in the Keyboards Keyboard Controller script to quickly swap the base style. Create an instance with Create New Asset > Kiosk Helper > Keyboard Config. Give it an appropriate name and set the config values as you like. Here is where you can set the key background image, tint colors, font, font sizes and any overall text nudges. There are three example key textures in the KioskHelper \ Textures folder: keyboardKey_black_shallow, keyboardkey_white_shallow and keyboardKey_white_tall. They are all 80x80 pngs. 
+**Description:** A scriptable object used for configuring the overall virtual keyboard style. There are three example configs included in the KioskHelper \ Examples folder: KBDConfig_blackShallow, KBDConfig_whiteShallow and KBDConfig_whiteTall. You can drop these in the Keyboards Keyboard Controller script to quickly swap the base style. Create an instance with Create New Asset > Kiosk Helper > Keyboard Config. Give it an appropriate name and set the config values as you like. Here is where you can set the key background image, tint colors, font, font sizes and any overall text nudges. There are three example key textures in the KioskHelper \ Textures folder: keyboardKey_black_shallow, keyboardkey_white_shallow and keyboardKey_white_tall. They are all 80x80 pngs. 
 
 ### Keyboard Key Style
 
-**Description:** This scriptable object allows you to override the base config and set styling for individual keys. There are three of these assets in the KioskHelper \ SOs folder - and these are applied to the default Keyboard prefab.
+**Description:** This scriptable object allows you to override the base config and set styling for individual keys. There are three of these assets in the KioskHelper \ Examples folder - and these are applied to the default Keyboard prefab.
 key_mainEnterShiftBS: applied to the Enter, Shift and Backspace keys on the main keyboard. This bumps the primary font size down a bit and nudges the text up a bit so that it's centered on these keys.
 key_numpadBackspace: this one applies an icon override. It replaces the text with a small backspace icon because the key size was too small for text on the numpad. It also overrides the icon tint, and applies black, since the default keyboard is white.
 key_numpadEnter: this one just nudges the primay text up an additional 60 pixels in order to center it within the long vertical Enter key.

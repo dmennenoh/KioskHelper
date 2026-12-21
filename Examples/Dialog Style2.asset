@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 719fe079dc9edd34687446ba31c17a9d, type: 3}
+  m_Name: Dialog Style2
+  m_EditorClassIdentifier: Kh_asmDef::KioskHelper.DialogStyle
+  icon: {fileID: 21300000, guid: cbe5823f0be20ab40823e3ef5d821c5c, type: 3}
+  iconColor: {r: 0.96981126, g: 0.6117278, b: 0.027447322, a: 1}
+  backgroundImage: {fileID: 0}
+  backgroundColor: {r: 0.28201488, g: 0.43576345, b: 0.6150943, a: 1}
+  primaryButtonColor: {r: 0.4867924, g: 0.4867924, b: 0.4867924, a: 1}
+  secondaryButtonColor: {r: 0.423, g: 0.423, b: 0.423, a: 1}
+  showCloseButton: 0
+  closeButtonIcon: {fileID: 0}
+  closeButtonColor: {r: 0.38, g: 0.38, b: 0.38, a: 1}
+  closeOnBackgroundClick: 1
+  backgroundOverlayAlpha: 0.5

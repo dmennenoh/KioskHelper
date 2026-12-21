@@ -101,7 +101,7 @@ namespace KioskHelper
         {
             if (inputField == null) return;
 
-            //handle enter/submit
+            //handle enter/submit            
             onSubmit?.Invoke(inputField.text);
         }
 
