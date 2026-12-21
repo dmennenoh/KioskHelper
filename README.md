@@ -282,7 +282,7 @@ key_numpadEnter: this one just nudges the primay text up an additional 60 pixels
 
 ### Profanity Filter
 
-**Description:** Detects profanity and attempts to catch common methods of bypassing word filters, including leetspeak, inserted punctuation, whitespace, and wildcard substitutions. This is Another one that was used on so many projects. Pretty much anytime you need to allow user input, it's not a bad idea to pass it through a profanity filter. 
+**Description:** Detects profanity and attempts to catch common methods of bypassing word filters, including leetspeak, inserted punctuation, whitespace, and wildcard substitutions. This is another one that was used on so many projects. Pretty much anytime you need to allow user input, it's not a bad idea to pass it through a profanity filter. 
 
 **Setup:**
 1. It's a static class so just add the `using KioskHelper;` to your usings.
