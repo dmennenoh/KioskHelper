@@ -127,7 +127,7 @@ private void SaveDialogResult(DialogResult result)
 
 ### Keyboard
 
-**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. It consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these groups to change the base layout. For instance, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. The default keys use a standard Unity UI Image which defaults to white. This can be tinted, or overriden with an image by, using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Also see the KioskHelper \ Examples folder for several different Keyboard examples. Here's the default keyboard if you simply drag in the prefab and press Play:
+**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. Like Corner Clicke,r this is another that's been around for a long time. It started life in Flash and consisted of an editor that spit out XML files that were used by the client side to display the custom keyboard. While this still does the same thing, it's a full rewrite and customization is done through scriptable object assets instead of a separate editor. The prefab consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these groups in order to change the base layout. For example, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. The default keys use a standard Unity UI Image which defaults to white. This can be tinted, or overriden with an image by, using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Also see the keyboard scenes in the KioskHelper \ Examples folder for four different examples. Here's the default keyboard if you simply drag in the prefab and press Play:
 
 <p align="center">
   <img src="https://i.imgur.com/XcCIBcN.png" width="800">
@@ -141,7 +141,6 @@ This one uses the white shallow config along with a handful of individual Key St
   <img src="https://i.imgur.com/Ic8tmPL.png" width="800">
 </p>
 
-There are four example keyboard scenes, along with the Key Style assets within the KioskHelper \ Examples folder.
 
 **Setup:**
 1. Drag the Keybord prefab into a Canvas and position it accordingly.
