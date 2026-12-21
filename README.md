@@ -185,7 +185,7 @@ There are four example keyboard scenes, along with the Key Style assets within t
 
 ### Web Cam Photo
 
-**Description:** This is another component that got a lot of use; I've made a lot of photo booths over the years. Allows you to easily capture and save photo, and features a built in 'flash' and countdown timer.
+**Description:** This is another component that got a lot of use; I've made a lot of photo booths over the years. Allows you to easily capture and save photos, and features a built in 'flash' and countdown timer.
 
 **Setup:**
 
