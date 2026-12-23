@@ -120,7 +120,14 @@ namespace KioskHelper
 
         public void Tab()
         {
-            
+            inputFieldIndex++;
+            if(inputFieldIndex >= inputFieldList.Count)
+            {
+                inputFieldIndex = 0;
+            }
+            inputField = inputFieldList[inputFieldIndex];
+            inputField.Select();
+            inputField.ActivateInputField();
         }
 
     }//class
