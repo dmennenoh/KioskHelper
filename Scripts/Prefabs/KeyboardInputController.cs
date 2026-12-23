@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.Events;
+using System.Collections.Generic;
 
 /*
     Keyboard Input Controller
@@ -15,7 +16,10 @@ namespace KioskHelper
     public class KeyboardInputController : MonoBehaviour
     {
         //The TMP input field the keyboard will 'type' into
-        [SerializeField] private TMP_InputField inputField;
+        [SerializeField] private List<TMP_InputField> inputFieldList;
+        //The currently selected input field
+        private TMP_InputField inputField;
+        private int inputFieldIndex;
         [SerializeField] private UnityEvent<string> onSubmit;
 
         //Select and activate the field so the caret is blinking
@@ -30,8 +34,11 @@ namespace KioskHelper
         {
             yield return null;
 
-            if(!inputField) yield break;
+            if(inputFieldList.Count == 0) yield break;
 
+            //set the inputField to the first one in the array
+            inputFieldIndex = 0;
+            inputField = inputFieldList[inputFieldIndex];
             inputField.Select();
             inputField.ActivateInputField();
         }
@@ -108,6 +115,12 @@ namespace KioskHelper
         public void Space()
         {
             AddCharacter(" ");
+        }
+
+
+        public void Tab()
+        {
+            
         }
 
     }//class

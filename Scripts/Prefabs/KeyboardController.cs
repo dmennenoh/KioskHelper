@@ -61,6 +61,12 @@ namespace KioskHelper
                     shiftPressed = false;
                     SetShift();
                     break;
+
+                case KeyboardKeyType.Tab:
+                    inputController.Tab();
+                    shiftPressed = false;
+                    SetShift();
+                    break;
             }
         }
 
