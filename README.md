@@ -155,9 +155,10 @@ This one uses the white shallow config along with a handful of individual Key St
 1. Drag the Keybord prefab into a Canvas and position it accordingly.
 2. Create a new Keyboard Config asset and drag it into the Config slot of the Keyboard Controller attached to the Keyboard.
 3. If you need to individually style any keys, create new Keyboard Key Style assets and drop into the Key Style overrides section of each individual key.
-4. Create a TMP Input field for the Keyboard to 'type' into, and assign its reference in the Keyboard Input Controller attached to the Keyboard.
-5. Within the Input Field > Control Settings section in the Inspector be sure and uncheck 'OnFocus - Select All'. If this is left selected you'll only be able to enter one character in the field - new characters will overwrite the selected character. This is because the controller sets focus on the field, and with this checked on, any text currently in the field is selected.
-6. Also within the Keyboard Input Controller configure a function to call when the OnSubmit event is raised - ie Enter is pressed. The controller will call this function and pass it the current contents of the input field.
+4. Create one, or more, TMP Input field(s) for the Keyboard to 'type' into.
+5. For each input field, add an element to the Input Field List in the Input Controller, and drag the field reference into it. Whichever field is in position zero will have the focus first.
+6. IMPORTANT: Within the Input Field > Control Settings section in the Inspector be sure and uncheck 'OnFocus - Select All'. If this is left selected you'll only be able to enter one character in the field - new characters will overwrite the selected character. This is because the controller sets focus on the field, and with this checked on, any text currently in the field is selected.
+7. Also within the Keyboard Input Controller configure a function to call when the OnSubmit event is raised - ie Enter is pressed. The controller will call this function and pass it the current contents of the input field.
 
 ### Scene Transitioner
 
