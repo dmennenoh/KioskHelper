@@ -3,7 +3,8 @@
 
 A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. Latest addition is a customizable virtual keyboard. 
 
-**Note:** 12/21 There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
+**Note:** 12/24 Tab support is complete. You can use the virtual keyboard for forms with multiple input fields.
+12/21 There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
 12/18 - I just added the virtual keyboard and now have to work on some documentation for it as well as get a few example keyboards together. These will be different scenes found in the KioskHelper \ Examples folder.
 
 **Note:** If you happen to make updates, fixes, etc. Please open a PR so I can have a look and probably incorporate what you've done.
@@ -35,6 +36,12 @@ KioskHelper currently includes the following prefabs, scripts, and utilities. No
 - **Profanity Filter** - Multi-stage input filtering with character substitution and obfuscation detection.
 - **Profanity Dictionary** - HashSet-based collection of nearly 300 words used by the profanity filter.
 - **Test Profanity Filter** - A bunch of swears and non-swears to test the filter.
+
+### KioskHelper \ Examples
+- **keyboard_black_shallow** - Keyboard example scene using the black shallow texture. This one contains two fields to demonstrate Tab functionality.
+- **keyboard_numpad** - Just the numpad entering a secret PIN.
+- **keyboard_rainbow** - This one is the reason for most of the keyboard key assets in the examples folder. Just demonstrates a lot of customization.
+- **keyboard_white_tall** - This one uses the white tall texture.
 
 See below for detailed descriptions, setup instructions, and usage information for each component.
 
@@ -127,7 +134,9 @@ private void SaveDialogResult(DialogResult result)
 
 ### Keyboard
 
-**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. Like Corner Clicke,r this is another that's been around for a long time. It started life in Flash and consisted of an editor that spit out XML files that were used by the client side to display the custom keyboard. While this still does the same thing, it's a full rewrite and customization is done through scriptable object assets instead of a separate editor. The prefab consists of four key groups: MainKeys, NumPadKeys, SpaceBar, and EmailKeys. Use the Inspector to activate or deactivate these groups in order to change the base layout. For example, hide MainKeys, SpaceBar and EmailKeys to show only a numpad. The default keys use a standard Unity UI Image which defaults to white. This can be tinted, or overriden with an image by, using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Also see the keyboard scenes in the KioskHelper \ Examples folder for four different examples. Here's the default keyboard if you simply drag in the prefab and press Play:
+**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. Like Corner Clicker, this is another that's been around for a long time. Though it started life in Flash and consisted of an editor that spit out XML files that were used by the client side to display the custom keyboard. While this still does the same thing, it's a full rewrite and customization is done through scriptable object assets instead of a separate editor. The prefab consists of five key groups: MainKeys, NumPadKeys, SpaceBar, EmailKeys and Tab. Use the Inspector to activate or deactivate these groups in order to change the base layout. For example, hide MainKeys, SpaceBar, EmailKeys and Tab to show only a numpad. 
+
+The default keys use a standard Unity UI Image which defaults to white. This can be tinted, or overriden with an image by, using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Also see the keyboard scenes in the KioskHelper \ Examples folder for four different examples. Here's the default keyboard if you simply drag in the prefab and press Play:
 
 <p align="center">
   <img src="https://i.imgur.com/XcCIBcN.png" width="800">

@@ -867,6 +867,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1680244602}
     - target: {fileID: 955769416253010794, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
+      propertyPath: inputFieldList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 955769416253010794, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
+      propertyPath: 'inputFieldList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1680244602}
+    - target: {fileID: 955769416253010794, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
       propertyPath: onSubmit.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -966,6 +974,10 @@ PrefabInstance:
       propertyPath: keyStyle
       value: 
       objectReference: {fileID: 11400000, guid: 0d4990d0103562647861f82a027f5926, type: 2}
+    - target: {fileID: 3166288990169364106, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3210870812700204222, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
       propertyPath: keyStyle
       value: 
