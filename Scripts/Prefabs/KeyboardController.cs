@@ -1,6 +1,12 @@
 
 using UnityEngine;
 
+/*
+    Keyboard Controller
+    Initializes all active keys in the keyboard
+    Calls the appropriate methods in the input controller whenever a key is pressed
+*/
+
 namespace KioskHelper
 {
     public class KeyboardController : MonoBehaviour
@@ -17,7 +23,7 @@ namespace KioskHelper
         //Sends controller instance and keyboard config SO to each key in the keyboard
         private void Start()
         {
-            keys = GetComponentsInChildren<KeyboardKey>();
+            keys = GetComponentsInChildren<KeyboardKey>();//don't get inactive keys
 
             foreach (KeyboardKey key in keys)
             {
@@ -58,6 +64,12 @@ namespace KioskHelper
 
                 case KeyboardKeyType.Space:
                     inputController.Space();
+                    shiftPressed = false;
+                    SetShift();
+                    break;
+
+                case KeyboardKeyType.Tab:
+                    inputController.Tab();
                     shiftPressed = false;
                     SetShift();
                     break;

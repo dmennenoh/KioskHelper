@@ -3,19 +3,24 @@ using TMPro;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.Events;
+using System.Collections.Generic;
 
 /*
     Keyboard Input Controller
     Controls text entry by managing character insertion, backspace, space, and enter operations. 
     Supports replacing selected text and inserting characters at the current caret position.
+    Manages Tab key and touch/click on an input field to update the current input field
 */
 
 namespace KioskHelper
 {
     public class KeyboardInputController : MonoBehaviour
     {
-        //The TMP input field the keyboard will 'type' into
-        [SerializeField] private TMP_InputField inputField;
+        //list of input fields that the keyboard can type text into
+        [SerializeField] private List<TMP_InputField> inputFieldList;
+        //The currently selected input field - the field that will get typed into
+        private TMP_InputField inputField;
+        private int inputFieldIndex;
         [SerializeField] private UnityEvent<string> onSubmit;
 
         //Select and activate the field so the caret is blinking
@@ -30,8 +35,29 @@ namespace KioskHelper
         {
             yield return null;
 
-            if(!inputField) yield break;
+            if(inputFieldList.Count == 0) yield break;
 
+            foreach (TMP_InputField input in inputFieldList)
+            {
+                input.onSelect.AddListener((string value) =>
+                {
+                    SetActiveInput(input);
+                });
+            }
+
+            //set the inputField to the first one in the array
+            inputFieldIndex = 0;
+            inputField = inputFieldList[inputFieldIndex];
+            inputField.Select();
+            inputField.ActivateInputField();
+        }
+
+        //Called by onSelect listener added to the input fields
+        //updates the index and selects the field - like pressing Tab
+        public void SetActiveInput(TMP_InputField input)
+        {
+            inputFieldIndex = inputFieldList.IndexOf(input);
+            inputField = inputFieldList[inputFieldIndex];
             inputField.Select();
             inputField.ActivateInputField();
         }
@@ -101,13 +127,26 @@ namespace KioskHelper
         {
             if (inputField == null) return;
 
-            //handle enter/submit            
+            //handle enter/submit - sends currently active input field text        
             onSubmit?.Invoke(inputField.text);
         }
 
         public void Space()
         {
             AddCharacter(" ");
+        }
+
+
+        public void Tab()
+        {
+            inputFieldIndex++;
+            if(inputFieldIndex >= inputFieldList.Count)
+            {
+                inputFieldIndex = 0;
+            }
+            inputField = inputFieldList[inputFieldIndex];
+            inputField.Select();
+            inputField.ActivateInputField();
         }
 
     }//class

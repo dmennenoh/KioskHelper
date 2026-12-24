@@ -1155,6 +1155,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 876513148}
     - target: {fileID: 955769416253010794, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
+      propertyPath: inputFieldList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 955769416253010794, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
+      propertyPath: 'inputFieldList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 876513148}
+    - target: {fileID: 955769416253010794, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
       propertyPath: onSubmit.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -1183,6 +1191,10 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1993787579633990711, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166288990169364106, guid: bddd61aff4bb7b74087a2c1db925d11d, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}

@@ -17,7 +17,8 @@ namespace KioskHelper
         Shift,
         Backspace,
         Enter,
-        Space
+        Space,
+        Tab
     }
 
     public class KeyboardKey : MonoBehaviour
