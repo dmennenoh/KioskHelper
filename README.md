@@ -27,6 +27,8 @@ KioskHelper currently includes the following prefabs, scripts, and utilities. No
 ### KioskHelper \ Scripts
 - **Idle Detector** - Monitors user activity and triggers warning, idle, and activity events.
 - **Persist Object** - Keeps GameObjects alive between scene changes while preventing duplicates.
+- **Profanity Filter** - Multi-stage input filtering with character substitution and obfuscation detection.
+- **Profanity Dictionary** - HashSet-based collection of nearly 300 words used by the profanity filter.
 - **Scene Loader** - Asynchronously loads scenes with optional manual activation.
 - **Simple UI Animator** - Adds customizable Show() and Hide() animations, with completion events, to UI objects.
 - **Standard Controls** - Basic keyboard controls for toggling the mouse cursor and exiting the application.
@@ -36,8 +38,6 @@ KioskHelper currently includes the following prefabs, scripts, and utilities. No
 - **Keyboard Config** - Scriptable object that allows creating an overall style for the virtual keyboard.
 - **Keyboard Key Style** - Scriptable object that allows styling individual keys of the virtual keyboard.
 - **Layout Group Visualizer** - Editor gizmo utility for visualizing Unity layout groups.
-- **Profanity Filter** - Multi-stage input filtering with character substitution and obfuscation detection.
-- **Profanity Dictionary** - HashSet-based collection of nearly 300 words used by the profanity filter.
 - **Test Profanity Filter** - A bunch of swears and non-swears to test the filter.
 
 ### KioskHelper \ Examples
