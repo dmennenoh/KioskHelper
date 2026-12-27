@@ -1,13 +1,15 @@
 
 # KioskHelper
 
-A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. Latest addition is a customizable virtual keyboard. Up next is the Simple UI Animator which you can use with virtually any UI object to provide show() hide() methods with simple animation features.
+A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. 
 
-**Note:** 12/24 Tab support is complete. You can now use the virtual keyboard for forms with multiple input fields.
-12/21 There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
+**Note:** 
+12/27 - Simple UI Animator script has been added.
+12/24 - Tab support is complete. You can now use the virtual keyboard for forms with multiple input fields.
+12/21 - There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
 12/18 - I just added the virtual keyboard and now have to work on some documentation for it as well as get a few example keyboards together. These will be different scenes found in the KioskHelper \ Examples folder.
 
-**Note:** If you happen to make updates, fixes, etc. Please open a PR so I can have a look and probably incorporate what you've done.
+If you happen to make updates, fixes, etc. Please open a PR so I can have a look and probably incorporate what you've done.
 
 ## What's Included
 
@@ -26,7 +28,7 @@ KioskHelper currently includes the following prefabs, scripts, and utilities. No
 - **Idle Detector** - Monitors user activity and triggers warning, idle, and activity events.
 - **Persist Object** - Keeps GameObjects alive between scene changes while preventing duplicates.
 - **Scene Loader** - Asynchronously loads scenes with optional manual activation.
-- **Simple UI Animator** - Adds customizable Show() and Hide() animations to UI objects.
+- **Simple UI Animator** - Adds customizable Show() and Hide() animations, with completion events, to UI objects.
 - **Standard Controls** - Basic keyboard controls for toggling the mouse cursor and exiting the application.
 
 ### KioskHelper \ Scripts \ Utilities
