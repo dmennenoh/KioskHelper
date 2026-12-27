@@ -1,9 +1,9 @@
 
 # KioskHelper
 
-A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. Latest addition is a customizable virtual keyboard. 
+A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. Latest addition is a customizable virtual keyboard. Up next is the Simple UI Animator which you can use with virtually any UI object to provide show() hide() methods with simple animation features.
 
-**Note:** 12/24 Tab support is complete. You can use the virtual keyboard for forms with multiple input fields.
+**Note:** 12/24 Tab support is complete. You can now use the virtual keyboard for forms with multiple input fields.
 12/21 There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
 12/18 - I just added the virtual keyboard and now have to work on some documentation for it as well as get a few example keyboards together. These will be different scenes found in the KioskHelper \ Examples folder.
 
@@ -26,6 +26,7 @@ KioskHelper currently includes the following prefabs, scripts, and utilities. No
 - **Idle Detector** - Monitors user activity and triggers warning, idle, and activity events.
 - **Persist Object** - Keeps GameObjects alive between scene changes while preventing duplicates.
 - **Scene Loader** - Asynchronously loads scenes with optional manual activation.
+- **Simple UI Animator** - Adds customizable Show() and Hide() animations to UI objects.
 - **Standard Controls** - Basic keyboard controls for toggling the mouse cursor and exiting the application.
 
 ### KioskHelper \ Scripts \ Utilities
@@ -134,7 +135,7 @@ private void SaveDialogResult(DialogResult result)
 
 ### Keyboard
 
-**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. Like Corner Clicker, this is another that's been around for a long time. Though it started life in Flash and consisted of an editor that spit out XML files that were used by the client side to display the custom keyboard. While this still does the same thing, it's a full rewrite and customization is done through scriptable object assets instead of a separate editor. The prefab consists of five key groups: MainKeys, NumPadKeys, SpaceBar, EmailKeys and Tab. Use the Inspector to activate or deactivate these groups in order to change the base layout. For example, hide MainKeys, SpaceBar, EmailKeys and Tab to show only a numpad. 
+**Description:** A customizeable virtual keyboard to allow your users to enter emails, passwords, pins, etc. Like Corner Clicker, this is another that's been around for a long time. Though it started life in Flash and consisted of an editor that spit out XML files that were used by the client side to display the custom keyboard. While this still does the same thing, it's a full rewrite and customization is done through scriptable object assets instead of a separate editor. It also allows you to use multiple input fields, something the Flash version never did. But only because it never needed to. In a decade of making kiosks for events I never needed more than one input field. Anyway, the prefab consists of five key groups: MainKeys, NumPadKeys, SpaceBar, EmailKeys and Tab. Use the Inspector to activate or deactivate these groups in order to modify the base layout. For example, hide MainKeys, SpaceBar, EmailKeys and Tab to show only a numpad. 
 
 The default keys use a standard Unity UI Image which defaults to white. This can be tinted, or overriden with an image by, using a Keyboard Config scriptable object asset. See the Scripts \ Utilities section below for info on the Keyboard Config scriptable object. Also see the keyboard scenes in the KioskHelper \ Examples folder for four different examples. Here's the default keyboard if you simply drag in the prefab and press Play:
 
@@ -253,6 +254,16 @@ If you press play right now, you should see your web cam image appear, and also 
 **Public Properties:**
 - `IsLoading` - Indicates whether a scene is currently loading.
 - `Progress` - Normalized loading progress from 0 to 1.
+
+### Simple UI Animator
+
+**Description:** Adds customizable, DOTween-powered Show() and Hide() animations to Unity UI objects. Animations can be configured independently for showing and hiding, allowing you to combine fade, scale, and position effects. Invokes `OnShowComplete` and `OnHideComplete` events for handling animation completion.
+
+**Setup:**
+1. Add the component to any UI Objects.
+2. Configure the settings in the Inspector.
+3. Get a reference to SimpleUIAnimator from your script and call the `Show()` & `Hide()` methods.
+4. Optionally listen for `OnShowComplete` and `OnHideComplete` events.
 
 ### Standard Controls
 
