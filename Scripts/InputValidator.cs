@@ -38,32 +38,36 @@ namespace KioskHelper
             return false;
         }
 
-        public static bool IsValidUSZipCode(string zip)
+        public static bool IsValidUSZipCode(string input)
         {
-             if (string.IsNullOrWhiteSpace(zip))
+             if (string.IsNullOrWhiteSpace(input))
                 return false;
 
-            return Regex.IsMatch(zip, zipCodePattern);
+            return Regex.IsMatch(input, zipCodePattern);
         }
 
-        public static bool IsValidEmail(string email)
+        public static bool IsValidEmail(string input)
         {
-            if (string.IsNullOrWhiteSpace(email))
+            if (string.IsNullOrWhiteSpace(input))
                 return false;
 
-            return Regex.IsMatch(email, EmailPattern, RegexOptions.IgnoreCase);
+            return Regex.IsMatch(input, EmailPattern, RegexOptions.IgnoreCase);
         }
 
-        public static bool IsValidUSPhone(string phoneNumber)
+        public static bool IsValidUSPhone(string input)
         {
-            if (string.IsNullOrWhiteSpace(phoneNumber)) return false;
-            return Regex.IsMatch(phoneNumber.Trim(), USPhonePattern);
+            if (string.IsNullOrWhiteSpace(input)) 
+                return false;
+
+            return Regex.IsMatch(input.Trim(), USPhonePattern);
         }
 
-        public static bool IsValidInternationalPhone(string phoneNumber)
+        public static bool IsValidInternationalPhone(string input)
         {
-            if (string.IsNullOrWhiteSpace(phoneNumber)) return false;
-            return Regex.IsMatch(phoneNumber.Trim(), InternationalPhonePattern);
+            if (string.IsNullOrWhiteSpace(input)) 
+                return false;
+                
+            return Regex.IsMatch(input.Trim(), InternationalPhonePattern);
         }
 
     }//class

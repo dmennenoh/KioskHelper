@@ -4,6 +4,7 @@
 A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. 
 
 **Note:** 
+12/28 - Added a simple static input validator class.
 12/27 - Simple UI Animator script has been added.
 12/24 - Tab support is complete. You can now use the virtual keyboard for forms with multiple input fields.
 12/21 - There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
@@ -26,6 +27,7 @@ KioskHelper currently includes the following prefabs, scripts, and utilities. No
 
 ### KioskHelper \ Scripts
 - **Idle Detector** - Monitors user activity and triggers warning, idle, and activity events.
+- **Input Validator** - Static class with validation for email addresses, phone numbers, zip codes, etc.
 - **Persist Object** - Keeps GameObjects alive between scene changes while preventing duplicates.
 - **Profanity Filter** - Multi-stage input filtering with character substitution and obfuscation detection.
 - **Profanity Dictionary** - HashSet-based collection of nearly 300 words used by the profanity filter.
@@ -233,12 +235,39 @@ If you press play right now, you should see your web cam image appear, and also 
 **Public Methods**
 - `Reset()` - Resets the activity time and flags.
 
+### Input Validator
+
+**Description:** This is a static class containing a few methods for validating user input.
+
+**Public Methods:**
+- `IsInteger(string input)` - returns true if input is an integer.
+- `IsNumeric(string input)` - returns true if the input is numeric.
+- `IsValidUSZipCode(string input)` - returns true if the input is a valid US zip code.
+- `IsValidEmail(string input)` - returns true if input is a valid email address.
+- `IsValidUSPhone(string input)` - returns true if input is a valid US phone number.
+- `IsValidInternationalPhone(string input)` - returns true if input is a valid international phone number in E.164 format.
+
 ### Persist Object
 
 **Description:** Uses `DontDestroyOnLoad()` in order to keep an object, and any children, alive between scene changes. Uses the standard singleton pattern in order to avoid making duplicates if the orignal scene is returned to.
 
 **Setup:**
 1. Add PersistObject to the GameObject you want to keep alive
+
+### Profanity Dictionary
+
+**Description:** A fairly comprehensive list of nearly 300 words. This is used by the Profanity Filter class. Contains all the three letter swears we could come up with, in order to also filter user initials.
+
+### Profanity Filter
+
+**Description:** Detects profanity and attempts to catch common methods of bypassing word filters, including leetspeak, inserted punctuation, whitespace, and wildcard substitutions. This is another one that was used on so many projects. Pretty much anytime you need to allow user input, it's not a bad idea to pass it through a profanity filter. 
+
+**Setup:**
+1. It's a static class so just add the `using KioskHelper;` to your usings.
+2. Call `ProfanityFilter.ContainsProfanity(stringToCheck)`
+3. Returns a bool - true if profanity was found.
+
+**Note:** If you find any false positives or negatives please let me know - dmennenoh95@gmail.com
 
 ### Scene Loader
 
@@ -297,21 +326,6 @@ key_numpadEnter: this one just nudges the primay text up an additional 60 pixels
 ### Layout Group Visualizer
 
 **Description:** A gizmos utility script that allows you to visualize padding, spacing, and child boundaries of whatever layout group (horizontal, vertical, grid) that you attach it to. Executes in the Editor only.
-
-### Profanity Dictionary
-
-**Description:** A fairly comprehensive list of nearly 300 words. This is used by the Profanity Filter class. Contains all the three letter swears we could come up with, in order to also filter user initials.
-
-### Profanity Filter
-
-**Description:** Detects profanity and attempts to catch common methods of bypassing word filters, including leetspeak, inserted punctuation, whitespace, and wildcard substitutions. This is another one that was used on so many projects. Pretty much anytime you need to allow user input, it's not a bad idea to pass it through a profanity filter. 
-
-**Setup:**
-1. It's a static class so just add the `using KioskHelper;` to your usings.
-2. Call `ProfanityFilter.ContainsProfanity(stringToCheck)`
-3. Returns a bool - true if profanity was found.
-
-**Note:** If you find any false positives or negatives please let me know - dmennenoh95@gmail.com
 
 ### Test Profanity Filter
 
