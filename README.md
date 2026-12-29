@@ -239,6 +239,11 @@ If you press play right now, you should see your web cam image appear, and also 
 
 **Description:** This is a static class containing a few methods for validating user input.
 
+**Setup:**
+1. It's a static class so just add `using KioskHelper;` to your usings.
+2. Call one of the public methods and pass it your input string.
+3. Returns a bool - true if the input was valid.
+
 **Public Methods:**
 - `IsInteger(string input)` - returns true if input is an integer.
 - `IsNumeric(string input)` - returns true if the input is numeric.
@@ -263,7 +268,7 @@ If you press play right now, you should see your web cam image appear, and also 
 **Description:** Detects profanity and attempts to catch common methods of bypassing word filters, including leetspeak, inserted punctuation, whitespace, and wildcard substitutions. This is another one that was used on so many projects. Pretty much anytime you need to allow user input, it's not a bad idea to pass it through a profanity filter. 
 
 **Setup:**
-1. It's a static class so just add the `using KioskHelper;` to your usings.
+1. It's a static class so just add `using KioskHelper;` to your usings.
 2. Call `ProfanityFilter.ContainsProfanity(stringToCheck)`
 3. Returns a bool - true if profanity was found.
 
