@@ -1,14 +1,14 @@
 
 # KioskHelper
 
-A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, so I'm rewriting it as I go. 
+A WIP collection of utility scripts for building Unity kiosk applications. A kind of kiosk boilerplate. Some of what I'll be adding is pretty dated, and written in ActionScript, so I'm rewriting it as I go. 
 
 **Note:** 
-12/28 - Added a simple static input validator class.
-12/27 - Simple UI Animator script has been added.
-12/24 - Tab support is complete. You can now use the virtual keyboard for forms with multiple input fields.
-12/21 - There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
-12/18 - I just added the virtual keyboard and now have to work on some documentation for it as well as get a few example keyboards together. These will be different scenes found in the KioskHelper \ Examples folder.
+- 12/28 - Added a simple static input validator class.
+- 12/27 - Simple UI Animator script has been added.
+- 12/24 - Tab support is complete. You can now use the virtual keyboard for forms with multiple input fields.
+- 12/21 - There are four example keyboards in the examples folder. Still TODO is to add a tab button to the keyboard to allow handling of multiple input fields.
+- 12/18 - I just added the virtual keyboard and now have to work on some documentation for it as well as get a few example keyboards together. These will be different scenes found in the KioskHelper \ Examples folder.
 
 If you happen to make updates, fixes, etc. Please open a PR so I can have a look and probably incorporate what you've done.
 
