@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using UnityEngine;
 
 /*
     Input Validator
@@ -66,7 +65,7 @@ namespace KioskHelper
         {
             if (string.IsNullOrWhiteSpace(input)) 
                 return false;
-                
+
             return Regex.IsMatch(input.Trim(), InternationalPhonePattern);
         }
 
