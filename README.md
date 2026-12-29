@@ -284,7 +284,7 @@ If you press play right now, you should see your web cam image appear, and also 
 3. Use `ActivateScene()` - when you're ready to activate the scene.
 
 **Public Methods:**
-- `LoadNewScene()` - Begins asynchronous scene loading.
+- `LoadNewScene(string sceneName)` - Begins asynchronous scene loading.
 - `ActivateScene()` - Allows the loaded scene to activate.
 
 **Public Properties:**
